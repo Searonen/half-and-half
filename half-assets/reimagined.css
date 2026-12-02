@@ -1,0 +1,200 @@
+/* The objects carry the opening; the supplied accounts carry the room. */
+:root{--threshold-bg:#0a0b0d;--threshold-ink:#fff;--threshold-muted:#a39d94;--reading-face:Baskerville,Georgia,serif}
+:root[data-type="sans"]{--reading-face:"Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--reading-face)}
+body{background:var(--threshold-bg)}
+body:has(.frame[data-phase="opening"]),body:has(.frame[data-phase="quote"]){background:var(--threshold-bg)}
+.opening-ambience,.atmosphere-light{display:none}
+.photograph{min-height:calc(100svh - 2 * var(--page-gutter))}
+.photo-card,.photo-card:has(.frame[data-phase="opening"]),.photo-card:has(.frame[data-phase="quote"]){aspect-ratio:3/2;transition:none}
+.frame .print{overflow:hidden;transition:opacity 1s ease}
+.frame[data-phase="opening"] .print,.frame[data-phase="quote"] .print{opacity:0;overflow:hidden;background:#474843}
+.frame[data-phase="flying"] .print,.frame[data-phase="play"] .print{opacity:1}
+.frame[data-phase="flying"] .print{transition-delay:250ms}
+.introduction{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:clamp(28px,6vw,88px);background:var(--threshold-bg);pointer-events:auto;color:var(--threshold-ink);opacity:1;transition:opacity .7s ease-in-out}
+.introduction.is-leaving{opacity:0;pointer-events:none}
+.opening-cover{width:min(100%,760px);text-align:center}
+.opening-heading{position:static;inset:auto;margin:0;font:400 clamp(64px,7.2vw,100px)/1.04 var(--reading-face);letter-spacing:-.047em;overflow:visible;transition:none}
+.opening-heading i{font-size:.7em;font-weight:400;letter-spacing:-.04em}
+.opening-inventory{position:relative;display:block;width:100%;height:106px;margin:clamp(70px,12svh,118px) auto 0;opacity:0;overflow:visible}
+.opening-inventory.is-ready{opacity:1}
+.opening-inventory img{position:absolute;left:0;bottom:0;display:block;width:auto;height:auto;max-width:140px;max-height:90px;object-fit:contain;filter:brightness(0) invert(1);pointer-events:none;will-change:transform}
+.opening-inventory img:nth-child(1){max-height:55px}.opening-inventory img:nth-child(3){max-height:68px}.opening-inventory img:nth-child(5){max-width:48px;max-height:36px}.opening-inventory img:nth-child(6){max-height:65px}
+.opening-begin,.passage-next{appearance:none;border:0;border-bottom:1px solid #77716a;border-radius:0;padding:10px 4px;background:none;color:var(--threshold-ink);font:italic 19px/1.4 var(--reading-face);min-height:48px;cursor:pointer}
+.opening-begin{display:block;margin:clamp(48px,8svh,76px) auto 0}
+.opening-begin:hover,.passage-next:hover{color:#fff;background:transparent;border-color:#e2dfd8}
+.opening-begin:focus-visible,.passage-next:focus-visible{outline:1px solid #d8d0be;outline-offset:7px}
+/* Preserve the teacher's photographic frame, visible cut and strong moving light. */
+.frame .room{display:block;background-size:100% 100%;background-position:center;transition:none}
+.frame[data-phase="flying"] .room,.frame[data-phase="play"] .room{opacity:1}
+.frame .objects,.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:none;opacity:1;transition:none}
+.frame:not([data-phase="play"]) .item{filter:none;opacity:1;animation:none!important}
+.frame .opening-volume{display:none!important}
+.frame .item img,.frame .item .object-light{visibility:visible!important}
+.frame .daylight{inset:0;width:100%;height:100%;opacity:1;filter:blur(.85px);mask-image:none;transition:none}
+.frame .room.father{
+ right:auto;width:var(--boundary);clip-path:none;
+ background-image:linear-gradient(105deg,#21183122,transparent 65%),url(wall-father.jpg);
+ filter:saturate(1.48) contrast(1.155);
+}
+.frame .room.mother{
+ left:var(--boundary);clip-path:none;
+ background-image:url(wall-mother.jpg);
+ filter:saturate(1.19) contrast(1.105);
+}
+.frame .tear{display:block;opacity:1;transition:none}
+.frame .cast-shadows{transition:none}
+.frame .print::before{display:none}
+.frame .print::after{opacity:.13}
+/* The text column uses the same measure and rhythm for both voices. */
+.photograph .poem,.photograph .poem.right{
+ position:static;inset:auto;min-width:0;width:100%;max-width:none;min-height:0;max-height:none;
+ margin:0;padding:0 0 clamp(14px,4dvh,36px);text-align:left;text-wrap:wrap;align-self:stretch;
+ overflow:clip;overscroll-behavior:contain;contain:size;
+ color:#ddd8d1;font-family:var(--reading-face);font-size:clamp(15px,1.16vw,18px);line-height:1.37;scrollbar-width:thin;scrollbar-color:#79717d transparent;
+ grid-row:2;grid-column:1/4;align-content:safe center;
+}
+.photograph .poem.left{padding-right:var(--reading-inset)}
+.photograph .poem.right{padding-left:var(--reading-inset)}
+.photograph .poem.right{grid-column:10/13}
+.verse-line{display:block}
+.photograph .poem.can-scroll{overflow:auto}
+.photograph .poem:focus-visible{outline:1px solid #c3afb9;outline-offset:4px}
+.photograph .speaker{
+ position:sticky;top:0;background:var(--threshold-bg);padding:0;margin:0 0 9px;
+ font-size:.9em;line-height:1.35;color:#aaa49d
+}
+.poem.right .speaker{color:#e0c27e}
+.poem.left .speaker{color:#c3a9ea}
+@media(max-width:1000px){
+ .photo-card,.photo-card:has(.frame[data-phase="opening"]),.photo-card:has(.frame[data-phase="quote"]){width:min(100%,780px)}
+ .opening-heading{font-size:clamp(56px,10vw,82px)}
+ .opening-inventory{height:86px}
+ .opening-inventory img{max-width:110px;max-height:76px}
+ .opening-inventory img:nth-child(1){max-height:50px}.opening-inventory img:nth-child(3){max-height:60px}.opening-inventory img:nth-child(6){max-height:58px}
+}
+@media(max-width:480px){
+ .introduction{padding:30px 24px}
+ .opening-heading{font-size:clamp(43px,11vw,58px)}
+ .opening-inventory{height:66px;margin:70px auto 0}
+ .opening-inventory img{max-width:69px;max-height:51px}
+ .opening-inventory img:nth-child(1){max-height:37px}.opening-inventory img:nth-child(3){max-height:46px}.opening-inventory img:nth-child(5){max-width:29px}.opening-inventory img:nth-child(6){max-height:42px}
+ .opening-begin{margin-top:58px}
+}
+@media(prefers-reduced-motion:reduce){.introduction,.frame .print{transition:none}}
+
+.back-link{appearance:none;display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:0;padding:0;background:transparent;color:#aaa49d;font:italic 16px/1.5 var(--reading-face);cursor:pointer;transition:color .2s ease}
+.back-to-opening{grid-area:1/1;justify-self:start}
+.back-link:hover{color:#e2dfd8}
+.back-link:focus-visible{outline:1px solid #d8d0be;outline-offset:6px}
+
+/* These quiet text controls share one typographic vocabulary. */
+.room-actions{
+ grid-area:3/4/-1/10;align-self:start;justify-self:center;width:min(100%,var(--picture-fit));height:var(--action-height);display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;visibility:hidden;
+}
+body[data-phase="play"] .room-actions{visibility:visible}
+.arrangement-complete .back-to-opening{display:none}
+.photograph .submit-row{position:static;grid-area:1/2;justify-self:center;margin:0;text-align:center;white-space:nowrap}
+.submit-arrangement{font:italic 18px/1.4 var(--reading-face);letter-spacing:0;border:0;border-bottom:1px solid #77716a;padding:10px 2px;min-height:44px;border-radius:0;background:transparent;color:#ded8d1}
+.submit-arrangement:hover{background:transparent;color:#fff;border-color:#e2dfd8}
+.submit-arrangement,.submit-arrangement:hover{border:1px solid #77716a;border-radius:3px;padding:8px 16px}
+.submit-arrangement:enabled:hover{border-color:#d7cdbc;background:#e7dfd20c}
+.submit-arrangement:disabled{opacity:.42;cursor:default}
+.room-actions .restart{grid-area:1/1;justify-self:start;justify-items:start;margin:0;font-size:14px;translate:calc(-1 * var(--ending-shift)) 0}
+.frame .ending{top:50%;transform:translate(-50%,-50%);width:calc(var(--ending-gap) - 88px);text-align:left}
+.ending-verse{font-family:var(--reading-face);text-wrap:wrap}
+
+/* One twelve-column grid with shared gutters and a fixed row for the photograph. */
+html:has(body[data-phase]){overflow:clip}
+body[data-phase]{padding:0;overflow:clip}
+body[data-phase] main{width:min(1480px,calc(100% - 2 * clamp(20px,4.4vw,76px)))}
+.photograph,
+.photograph:has(.verse:not(:empty)),
+.arrangement-complete .photograph{
+ --stage-gutter:clamp(10px,2.2dvh,24px);
+ --grid-gap:clamp(16px,1.8vw,30px);
+ --reading-inset:clamp(4px,.65vw,12px);
+ --row-gap:clamp(20px,4.4dvh,44px);
+ --action-height:44px;
+ --ending-gap:clamp(190px,calc(100vw - 112px),370px);
+ --ending-shift:calc(var(--ending-gap) / 2);
+ --reading-height:0px;
+ --under-picture:calc(var(--action-height) + var(--reading-height) + var(--row-gap) + var(--stage-gutter));
+ --picture-fit:max(1px,calc(1.5 * (100dvh - 2 * (var(--stage-gutter) + var(--row-gap) + max(var(--action-height),var(--quotation-height,0px))))));
+ display:grid;
+ grid-template-columns:repeat(12,minmax(0,1fr));
+ grid-template-rows:minmax(0,1fr) auto minmax(var(--action-height),1fr);
+ column-gap:var(--grid-gap);
+ row-gap:var(--row-gap);
+ height:100dvh;
+ min-height:0;
+ padding-block:var(--stage-gutter);
+}
+.photograph .photo-card,
+.photograph .photo-card:has(.frame[data-phase]){
+ grid-area:2/4/3/10;
+ align-self:start;
+ justify-self:center;
+ width:min(100%,var(--picture-fit));
+ margin:0;
+}
+.room-quotation{
+ position:relative;z-index:3;grid-area:1/2/2/12;
+ align-self:end;
+ width:min(100%,1040px);margin:0 auto;
+ color:#dedbd4;text-align:center;outline:none;
+ transform:translateY(var(--quote-offset,0px));
+ transition:transform 1.1s cubic-bezier(.22,.61,.36,1),opacity .6s ease;
+}
+.room-quotation blockquote,.room-quotation p{margin:0}
+.room-quotation p{
+ font:400 clamp(17px,min(2.35vw,2.8dvh),23px)/1.38 var(--reading-face);
+ text-wrap:balance;
+}
+.room-quotation cite{display:block;margin-top:.4em;color:#aca69e;font-size:clamp(13px,2.1dvh,17px);font-style:italic}
+.quote-continue{position:fixed;inset:0;z-index:4;width:100%;height:100%;border:0;background:transparent;cursor:pointer}
+.quote-continue:focus-visible{outline:1px solid #d8d0be;outline-offset:-8px}
+.arrangement-complete .room-quotation{opacity:0;visibility:hidden}
+/* Override the original container-relative spread with the grid's shared value. */
+.photo-card .frame{--ending-shift:inherit}
+.frame .ending{max-height:calc(100dvh - var(--under-picture) - 2 * var(--stage-gutter));overflow:auto;overscroll-behavior:contain}
+[data-type="sans"] .opening-heading{font-size:clamp(48px,6.5vw,90px)}
+[data-type="sans"] .photograph .poem{font-size:clamp(14px,1.02vw,15px)}
+[data-type="sans"] .room-quotation p{font-size:clamp(16px,min(2.2vw,2.6dvh),21px)}
+[data-type="sans"] .ending-verse{font-size:clamp(15px,2.05cqw,19px);line-height:1.43}
+.print.is-cut{
+ mask:var(--cutout-mask) center/100% 100% no-repeat;
+}
+.paper-piece{position:absolute;inset:0}
+.paper-intact{z-index:1}
+.cut-edges{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+@media(max-width:1000px){
+ .photograph,.photograph:has(.verse:not(:empty)),.arrangement-complete .photograph{
+  --row-gap:clamp(14px,2.6dvh,24px);
+  --reading-height:clamp(84px,35dvh,290px);
+  --picture-fit:max(1px,calc(1.5 * (100dvh - 2 * var(--stage-gutter) - var(--action-height) - var(--reading-height) - 3 * var(--row-gap) - var(--quotation-height, 0px))));
+  --mobile-measure:min(100%,600px,var(--picture-fit));
+  --reading-inset:0px;
+  --ending-shift:clamp(10px,2.7vw,22px);
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:auto auto minmax(0,1fr) var(--action-height);
+ }
+ .room-quotation{grid-area:1/1/2/-1}
+ .photograph .photo-card,.photograph .photo-card:has(.frame[data-phase]){grid-area:2/1/3/-1;width:var(--mobile-measure)}
+ .photograph .poem,.photograph .poem.right{grid-area:3/1/4/-1;justify-self:center;width:var(--mobile-measure);padding-bottom:0;align-content:start;font-size:15px}
+ .room-actions{grid-area:4/1/5/-1;width:var(--mobile-measure);transform:translateY(-10px)}
+ .frame .ending{
+  top:calc(100% + var(--row-gap));left:50%;transform:translateX(-50%);width:min(100% - 28px,32ch,440px);
+  max-height:calc(100dvh - 66.667cqw - 2 * (var(--stage-gutter) + var(--row-gap)) - var(--action-height) - 10px);
+ }
+ .ending-verse{font-size:16px;line-height:1.35}
+ .ending-verse span+span{margin-top:.58em}
+}
+@media(max-height:460px){
+ .photograph,.photograph:has(.verse:not(:empty)),.arrangement-complete .photograph{--reading-height:clamp(54px,20dvh,84px)}
+ .opening-heading{font-size:clamp(36px,11dvh,56px)}
+ .opening-inventory{height:65px;margin-top:clamp(12px,6dvh,35px)}
+ .opening-begin{margin-top:clamp(12px,5dvh,28px)}
+}
+@media(prefers-reduced-motion:reduce){.room-quotation{transition:none}}

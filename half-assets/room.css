@@ -1,0 +1,273 @@
+*{box-sizing:border-box}
+:root{font-family:Arial,Helvetica,sans-serif;color:#eeeae6;background:#080809}
+html{overflow-x:clip}
+body{margin:0;min-height:100svh;padding:clamp(28px,6svh,64px) 0 160px}
+main{width:min(1480px,calc(100% - 48px));margin:auto}
+.masthead{text-align:center;display:grid;gap:18px;justify-items:center}
+.title{margin:0;font-size:clamp(32px,3.8vw,54px);font-weight:400;letter-spacing:-.065em;line-height:1.05}
+.title i{font-style:normal;font-weight:300;color:#a6a2a6}
+.reading-window{max-width:620px}
+.law-heading{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:#a9a4aa;text-wrap:balance;font-weight:400}
+.photograph{position:relative;margin-top:clamp(32px,6svh,68px)}
+.scattered-type{display:none}
+.photo-card{position:relative;isolation:isolate;width:min(64%,900px);aspect-ratio:3/2;margin:auto;container-type:inline-size}
+.frame{position:absolute;inset:0;--boundary:50%;--intensity:1;isolation:isolate}
+.print{position:absolute;inset:0;isolation:isolate;background:#474843;overflow:hidden}
+.room,.light,.objects{position:absolute;inset:0}
+.room{background-size:100% 100%;background-repeat:no-repeat}
+.shared{background-image:url(wall-shared.jpg);filter:url(#shared-ink)}
+.light{opacity:var(--intensity)}
+.room.father{background-image:linear-gradient(115deg,#55438666,#181c3544),url(wall-father.jpg);filter:saturate(1.4) contrast(1.12);clip-path:inset(0 calc(100% - var(--boundary)) 0 0)}
+.room.mother{background-image:linear-gradient(135deg,#b5741944,#403c1b33),url(wall-mother.jpg);filter:saturate(1.35) contrast(1.1);clip-path:inset(0 0 0 var(--boundary))}
+.daylight{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.64;filter:blur(1px)}
+.print::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:url(grain.png) repeat;background-size:145px;mix-blend-mode:soft-light;opacity:.14}
+.tear{transform:translateX(calc(var(--boundary) - 50%));position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.objects{z-index:4}
+.item{position:absolute;top:0;left:0;padding:0;appearance:none;background:none;border:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate;will-change:transform;filter:drop-shadow(5px 7px 3px #120e2655);transition:filter .2s;--detail:50% 47%}
+.item[data-side="mother"]{filter:drop-shadow(-5px 6px 3px #39210d66)}
+.item img,.object-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.item img:first-child{filter:saturate(1.4) contrast(1.08)}
+.plate-father{filter:url(#lilac-object) saturate(1.8) contrast(1.12)}
+.plate-mother{filter:url(#honey-object) saturate(1.8) contrast(1.12)}
+.item img:nth-child(2),.item img:nth-child(3){z-index:2;transition:opacity .25s}
+.sharp-detail{display:none}
+.object-light{z-index:3}
+.item::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;mask:var(--silhouette) center/100% 100% no-repeat;background:url(grain.png);background-size:80px;mix-blend-mode:soft-light;opacity:.2}
+.item:hover{filter:drop-shadow(0 8px 6px #08061288) brightness(1.12)}
+.item.is-held{z-index:10;cursor:grabbing;filter:drop-shadow(9px 16px 8px #08061288) brightness(1.1)}
+.item:focus-visible{outline:1px solid #eee3ff;outline-offset:6px}
+.poem{position:absolute;z-index:7;pointer-events:auto;top:6%;right:calc(100% + 28px);width:clamp(150px,15vw,235px);margin:0;color:#d3c0ef;font-size:clamp(17px,1.4vw,21px);line-height:1.45;font-weight:400;letter-spacing:-.025em;white-space:pre-line;text-wrap:pretty;transition:color .3s}
+.poem.right{right:auto;left:calc(100% + 28px);color:#edc180;text-align:left}
+.speaker,.verse{display:block}.speaker{font-size:14px;letter-spacing:.02em;color:#a6a0a8;margin-bottom:18px}
+.poem.multiline{max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#454047 transparent;padding-right:8px}
+.impressions{position:absolute;inset:0;pointer-events:none;z-index:1}
+.impressions img{position:absolute;filter:grayscale(1) blur(1px);opacity:.08}
+[hidden]{display:none!important}
+.ending{display:none}
+/* A brief lift and lateral hesitation suggests that the keepsake is movable.
+   Move the whole cutout, including its relief light and contact shadow. */
+.frame:not(.has-interacted) .item-snoopy:not(:hover):not(:focus-visible){animation:invitation 7s 2.2s 2 cubic-bezier(.4,0,.2,1)}
+@keyframes invitation{
+ 0%,9%,34%,100%{translate:0 0;rotate:0deg}
+ 16%{translate:clamp(4px,.9cqw,8px) -3px;rotate:2deg;filter:drop-shadow(3px 10px 5px #120e2666)}
+ 24%{translate:-2px -1px;rotate:-1deg}
+}
+@media(max-width:1000px){
+ main{width:calc(100% - 48px)}
+ .photo-card{width:min(100%,780px)}
+ .poem,.poem.right{top:calc(100% + 30px);left:0;right:auto;width:min(82%,560px);font-size:20px;max-height:none}
+ .poem.right{left:auto;right:0;text-align:right}
+ .poem.multiline{max-height:none;overflow:visible;padding:0}
+ .speaker{margin-bottom:12px}
+ body{padding-bottom:80px}
+ /* Reserve reading space without placing any text over the image. */
+ .photograph:has(.verse:not(:empty)){padding-bottom:520px}
+}
+@media(max-width:480px){main{width:calc(100% - 32px)}.law-heading{font-size:16px}.title{font-size:38px}.poem,.poem.right{font-size:19px;width:94%}.photograph{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Preserve the original photographic room colors. */
+.item img:first-child{filter:grayscale(1) contrast(1.08)}
+.plate-father{filter:url(#lilac-object) saturate(1.12) contrast(1.06) brightness(1.035)}
+.plate-mother{filter:url(#honey-object) saturate(1.08) contrast(1.06) brightness(1.035)}
+.item:not(.touched) .object-light{filter:grayscale(1)}
+.submit-row{position:relative;text-align:center;margin-top:30px;z-index:10}
+.submit-arrangement,.restart{font:inherit;font-size:16px;letter-spacing:.01em;color:#ede8dd;background:transparent;border:1px solid #716b76;border-radius:0;padding:12px 32px;cursor:pointer;transition:background .2s,border-color .2s}
+.submit-arrangement:hover,.restart:hover{background:#ffffff12;border-color:#d9d1de}
+.submit-arrangement:focus-visible,.restart:focus-visible{outline:2px solid #c6b8ee;outline-offset:5px}
+.frame{--ending-shift:clamp(160px,25cqw,240px);--ending-scale:.78}
+.ending{display:block;position:absolute;z-index:12;top:50%;left:var(--seam);width:calc(2 * var(--ending-shift) - 32px);transform:translate(-50%,-50%);text-align:center;outline:none}
+.ending-verse{font-size:clamp(17px,2.2cqw,22px);line-height:1.48;letter-spacing:-.025em;text-wrap:pretty;margin:0;color:#e8e3e2}
+.ending-verse span{display:block}.ending-verse span+span{margin-top:.85em}
+.restart{font-size:14px;padding:8px 16px;margin-top:28px;color:#aaa3af;border-color:#48414d}
+.arrangement-complete .reading-window{opacity:.3;transition:opacity 1s}
+.arrangement-complete .submit-row{display:none}
+@media(max-width:1000px){
+ .submit-row{position:relative;margin-top:24px}
+ .submit-arrangement{pointer-events:auto}
+ .poem,.poem.right{top:calc(100% + 88px)}
+ .arrangement-complete .photograph{padding-bottom:440px}
+ .frame{--ending-shift:34cqw;--ending-scale:.32}
+ .ending{top:8%;transform:translateX(-50%);width:calc(2 * var(--ending-shift) - 16px)}
+ .ending-verse{font-size:17px;line-height:1.45}
+}
+
+/* A closing line of the piece, rather than a form control. */
+.submit-arrangement{border:0;border-bottom:1px solid #847b8b;padding:10px 1px 9px;color:#d8d1dc;font-size:17px;letter-spacing:-.02em;background:none}
+.submit-arrangement:hover{background:none;border-color:#e0d4ec;color:#f3edf7}
+/* One photographic emulsion across wall, light and cutouts. */
+.print::after{z-index:5;opacity:.26;background-size:155px;mix-blend-mode:soft-light}
+.item img:first-child{filter:grayscale(1) contrast(1.02) blur(clamp(.25px,.065cqw,.65px))}
+.plate-father{filter:url(#lilac-object) saturate(1.12) contrast(1.035) brightness(1.035) blur(clamp(.25px,.065cqw,.65px))}
+.plate-mother{filter:url(#honey-object) saturate(1.08) contrast(1.035) brightness(1.035) blur(clamp(.25px,.065cqw,.65px))}
+.object-light{filter:blur(.45px);opacity:.85}
+.item:not(.touched) .object-light{filter:grayscale(1) blur(.45px)}
+.item::after{opacity:.36;background-size:104px;mix-blend-mode:soft-light}
+.item:hover{filter:drop-shadow(0 7px 5px #08061266) brightness(1.045)}
+.item.is-held{filter:drop-shadow(7px 13px 8px #08061277) brightness(1.04)}
+/* Restore the literary typography of the original photograph. */
+:root{font-family:Baskerville,'Baskerville Old Face',Georgia,serif}
+.title{font-family:Baskerville,'Baskerville Old Face',Georgia,serif;font-weight:400;letter-spacing:-.027em}
+.title i{font-style:italic;font-weight:400;font-size:.79em;letter-spacing:-.018em;margin-inline:.035em;color:inherit}
+.law-heading{font-family:Georgia,serif;font-style:italic;line-height:1.5}
+.poem{font-family:Baskerville,'Baskerville Old Face',Georgia,serif;font-size:clamp(19px,1.55vw,23px);line-height:1.4;letter-spacing:0}
+.speaker{font-style:italic;letter-spacing:0;font-size:16px}
+.ending-verse{font-family:Baskerville,'Baskerville Old Face',Georgia,serif;letter-spacing:0;line-height:1.48}
+.submit-arrangement{font-family:inherit;font-style:italic;font-size:20px;letter-spacing:0}
+.restart{font-family:inherit;font-style:italic;font-size:16px}
+/* The canvas now contains the complete relit photograph, not a flat overlay. */
+.item.relit img{opacity:0!important}
+.item.relit .object-light{opacity:1;filter:blur(.18px)}
+.item.relit:not(.touched) .object-light{filter:blur(.18px)}
+.item::after{opacity:.13;background-size:140px}
+.print::after{opacity:.16}
+.item,.item[data-side="mother"],.item:hover{filter:none}
+.item.is-held{filter:brightness(1.035)}
+.cast-shadows{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:multiply}
+@media(max-width:1000px){.poem,.poem.right{font-size:22px}.ending-verse{font-size:19px}.speaker{font-size:16px}}
+
+.ending-verse span{white-space:pre-line}
+@media(max-width:1000px){.frame{--ending-shift:30cqw}.ending{width:calc(2 * var(--ending-shift) - 16px)}}
+/* Opening: the same lit objects, before they find their place in the room. */
+:root{--page-gutter:clamp(20px,6svh,64px)}
+body{padding:var(--page-gutter) 0 80px}
+.photograph{margin-top:0}
+.photo-card{transition:aspect-ratio 2s cubic-bezier(.22,.68,.2,1),width 2s cubic-bezier(.22,.68,.2,1)}
+.photo-card:has(.frame[data-phase="opening"]),.photo-card:has(.frame[data-phase="quote"]){aspect-ratio:3/2}
+.frame{outline:none}
+.introduction{position:absolute;inset:0;z-index:10;pointer-events:none}
+.opening-heading{position:absolute;inset:4%;margin:0;transition:opacity .65s ease,transform .8s ease}
+.opening-title{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;height:100%;padding:0;border:0;background:transparent;color:#e8e3da;font-family:Baskerville,'Baskerville Old Face',Georgia,serif;font-weight:400;cursor:pointer;pointer-events:auto;transform-origin:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),color .45s,text-shadow .45s;letter-spacing:-.035em;-webkit-tap-highlight-color:transparent}
+.opening-title span{display:block;font-size:47cqw;line-height:.76}
+.opening-title i{display:block;font-weight:400;font-size:20cqw;line-height:.9;letter-spacing:-.05em}
+.opening-title:hover,.opening-title:focus-visible{transform:scale(.983);color:#fff9ed;text-shadow:0 0 36px #e8d8bd24}
+.opening-title:focus-visible{outline:1px solid #d7c9e5;outline-offset:8px}
+.opening-title:active{transform:scale(.965)}
+.opening-quote{position:absolute;top:50%;left:9%;width:82%;margin:0;transform:translateY(-50%);font:italic clamp(21px,3.7cqw,38px)/1.5 Georgia,serif;color:#e5dfd5;text-align:center;text-wrap:balance;animation:quote-away .7s 5.2s ease forwards}
+.opening-quote span{display:inline-block;white-space:pre;animation:quote-word .65s calc(.65s + var(--word) * .06s) both}
+@keyframes quote-word{from{opacity:0;filter:blur(3px);transform:translateY(3px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes quote-away{to{opacity:0;filter:blur(2px)}}
+.frame[data-phase="quote"] .opening-heading,.frame[data-phase="flying"] .opening-heading{opacity:0;transform:scale(.96);pointer-events:none}
+.frame[data-phase="quote"] .opening-title,.frame[data-phase="flying"] .opening-title{pointer-events:none}
+.frame[data-phase="flying"] .opening-quote{opacity:0}
+.frame .room{transition:opacity 1.9s ease}
+.frame .objects{transition:filter 1.8s ease,opacity 1.8s ease}
+.frame .tear{transition:opacity 1.6s ease}
+.frame .cast-shadows{transition:opacity 1.6s ease}
+.frame[data-phase="opening"] .room,.frame[data-phase="quote"] .room,
+.frame[data-phase="opening"] .tear,.frame[data-phase="quote"] .tear,
+.frame[data-phase="opening"] .cast-shadows,.frame[data-phase="quote"] .cast-shadows{opacity:0}
+.frame[data-phase="opening"] .print,.frame[data-phase="quote"] .print{background:#080809}
+.print::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 16% 30%,#42385120,transparent 65%),radial-gradient(ellipse at 85% 68%,#5b4e2526,transparent 65%);transition:opacity 1.8s}
+.frame[data-phase="flying"] .print::before,.frame[data-phase="play"] .print::before{opacity:0}
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:blur(clamp(2px,.52cqw,5px));opacity:.74}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight{opacity:.48;transition:opacity .6s}
+.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.62}
+/* Cancel the old invitation until the room has actually arrived. */
+.frame:not([data-phase="play"]) .item{animation:none!important}
+.frame[data-phase="play"]:not(.has-interacted) .item{animation:arrival-shiver .55s ease-out both}
+.frame[data-phase="play"]:not(.has-interacted) .item-snoopy:not(:hover):not(:focus-visible){animation:arrival-shiver .55s ease-out both,invitation 7s 2.2s 2 cubic-bezier(.4,0,.2,1)}
+@keyframes arrival-shiver{0%,100%{rotate:0deg;translate:0 0}24%{rotate:-.8deg;translate:-1px 0}48%{rotate:.6deg;translate:1px 0}72%{rotate:-.25deg;translate:0 0}}
+@media(max-width:1000px){
+ .photo-card:has(.frame[data-phase="opening"]),.photo-card:has(.frame[data-phase="quote"]){width:min(100%,780px)}
+}
+/* Keep the opening and the arriving photograph centered in the viewport.
+   Reading space extends below the stage without shifting it on the first move. */
+.photograph{min-height:calc(100svh - 2 * var(--page-gutter));display:flex;flex-direction:column;justify-content:center}
+.photo-card{flex:none}
+@media(max-width:1000px){
+ .photograph:has(.verse:not(:empty)){min-height:calc(100svh - 2 * var(--page-gutter) + 520px)}
+ .arrangement-complete .photograph{min-height:calc(100svh - 2 * var(--page-gutter) + 440px)}
+}
+
+/* A single rectangular crop holds both the title and the photograph. */
+.opening-heading{inset:0;overflow:hidden}
+.opening-title{position:relative;display:block;text-align:left;letter-spacing:-.055em}
+.opening-title span{position:absolute;font-size:38cqw;line-height:.83;white-space:nowrap}
+.opening-title span:first-child{top:-1%;left:5%}
+.opening-title span:last-child{bottom:-4%;right:5%}
+.opening-title i{position:absolute;top:48%;left:51%;transform:translate(-50%,-50%) rotate(-8deg);font-size:11cqw;line-height:1;letter-spacing:-.06em}
+.opening-title:hover,.opening-title:focus-visible{transform:scale(1.015);text-shadow:0 0 45px #fff8e844}
+.opening-title:active{transform:scale(.99)}
+/* The objects and light occupy the atmosphere beyond the title's crop. */
+.frame[data-phase="opening"] .print,.frame[data-phase="quote"] .print{overflow:visible;background:transparent}
+.frame[data-phase="flying"] .print{overflow:visible}
+.frame[data-phase="opening"] .print::before,.frame[data-phase="quote"] .print::before{inset:-45%;background:radial-gradient(ellipse at 30% 35%,#e6e2d51b,transparent 56%),radial-gradient(ellipse at 78% 65%,#f9f6ed14,transparent 52%);filter:blur(28px)}
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:grayscale(1) brightness(1.24) blur(.35px);opacity:.88}
+.daylight{transition:inset 1.9s ease,width 1.9s ease,height 1.9s ease,filter 1.9s ease,opacity 1.9s ease}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight{inset:-40%;width:180%;height:180%;opacity:.38;filter:grayscale(1) blur(12px);mask-image:radial-gradient(ellipse,#000 28%,transparent 70%)}
+.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.46}
+/* Smaller verses and a closer voice credit read as one unit. */
+.poem{font-size:clamp(16px,1.17vw,18px);line-height:1.5;width:clamp(150px,15vw,220px)}
+.speaker{font-size:17px;line-height:1.25;margin-bottom:7px;color:#c3bac8}
+.opening-quote{font-size:clamp(19px,3.2cqw,31px);line-height:1.45}
+@media(max-width:1000px){
+ .poem,.poem.right{font-size:18px;width:min(94%,560px)}
+ .speaker{font-size:17px;margin-bottom:6px}
+ .frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight{inset:-25%;width:150%;height:150%}
+}
+.frame[data-phase="opening"] .print::after,.frame[data-phase="quote"] .print::after{inset:-40%;opacity:.09;mask-image:radial-gradient(ellipse,#000 25%,transparent 70%)}
+
+/* Depth of field belongs to each floating object, leaving the title sharp. */
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:grayscale(1) brightness(1.2);opacity:1}
+.frame:not([data-phase="play"]) .item{filter:blur(var(--orbit-blur,3px));opacity:var(--orbit-opacity,.75);backface-visibility:visible;pointer-events:none}
+/* Keep the room's dappled light legible in the opening atmosphere. */
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight{filter:grayscale(1) blur(1px);opacity:.5}
+.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.57}
+.frame[data-phase="opening"] .print::before,.frame[data-phase="quote"] .print::before{opacity:.3}
+
+/* The exterior is the continuation of the room's light, never a shrinking canvas. */
+.frame .daylight{inset:0;width:100%;height:100%;mask-image:none;transition:filter 1.9s ease,opacity 1.9s ease}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight{inset:0;width:100%;height:100%;filter:blur(1px);opacity:.5;mask-image:none}
+.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.5}
+.atmosphere-light{position:absolute;inset:-40%;width:180%;height:180%;z-index:2;pointer-events:none;mix-blend-mode:screen;filter:blur(1px);opacity:.5;transition:opacity 1.9s ease;mask-image:radial-gradient(ellipse,#000 38%,transparent 72%);clip-path:polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,22.222% 22.222%,22.222% 77.778%,77.778% 77.778%,77.778% 22.222%,22.222% 22.222%)}
+.frame[data-phase="flying"] .atmosphere-light,.frame[data-phase="play"] .atmosphere-light{opacity:0}
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:brightness(1.12)}
+
+.opening-volume{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:5;display:none}
+.frame:not([data-phase="play"]) .has-volume .opening-volume{display:block}
+.frame:not([data-phase="play"]) .has-volume img,.frame:not([data-phase="play"]) .has-volume .object-light{visibility:hidden}
+.frame[data-phase="flying"] .opening-volume{opacity:0;transition:opacity 1.7s ease}
+.frame[data-phase="flying"] .has-volume img,.frame[data-phase="flying"] .has-volume .object-light{visibility:visible}
+
+/* A colored ambient field supports the dappled light without changing its scale. */
+body{isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 14% 28%,#694c83 0%,transparent 63%),radial-gradient(ellipse at 88% 64%,#8a692f 0%,transparent 65%),#201b2a;opacity:0;transition:opacity 1.9s ease}
+body:has(.frame[data-phase="opening"])::before,body:has(.frame[data-phase="quote"])::before{opacity:1}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight,.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.78}
+.atmosphere-light{opacity:.78}
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:saturate(1.3) brightness(1.16)}
+
+/* The opening uses the very same photographic color fields as the divided room. */
+body::before{display:none}
+main{position:relative;z-index:1}
+.opening-ambience{position:fixed;inset:0;z-index:-1;pointer-events:none;--boundary:50%;opacity:1;transition:opacity 1.9s ease;background:#474843}
+body:has(.frame[data-phase="flying"]) .opening-ambience,body:has(.frame[data-phase="play"]) .opening-ambience{opacity:0}
+.atmosphere-light{position:fixed;inset:0;width:100vw;height:100svh;z-index:0;mask-image:none;clip-path:none;opacity:.64;filter:blur(1px);transition:opacity 1.9s ease}
+body:has(.frame[data-phase="flying"]) .atmosphere-light,body:has(.frame[data-phase="play"]) .atmosphere-light{opacity:0}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight,.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.64}
+.frame[data-phase="opening"] .print::before,.frame[data-phase="quote"] .print::before{opacity:0}
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:none}
+/* Leave breathing room around the title and one moving layer of dappled light. */
+.opening-heading{inset:12% 10%;overflow:visible}
+.opening-title span{font-size:30cqw;line-height:.83}
+.opening-title span:first-child{top:0;left:0}
+.opening-title span:last-child{bottom:0;right:0}
+.opening-title i{font-size:8.5cqw;top:49%;left:50%;transform:translate(-50%,-50%) rotate(-6deg)}
+.opening-title:hover,.opening-title:focus-visible{transform:scale(1.008);text-shadow:0 0 30px #fff8e81c}
+/* Blur the photographic canopy away, retaining the room's actual color palette.
+   This avoids superimposing a second set of fixed leaf shadows on the moving light. */
+.opening-ambience{inset:-100px;filter:blur(55px)}
+.atmosphere-light{opacity:.46;filter:blur(2px)}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight,.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.46;filter:blur(2px)}
+.frame[data-phase="opening"] .print::after,.frame[data-phase="quote"] .print::after{opacity:.045}
+
+/* Light exists only inside the shafts. No colored wall, ambient wash or gray veil. */
+.opening-ambience{display:none}
+body:has(.frame[data-phase="opening"]),body:has(.frame[data-phase="quote"]){background:#000}
+.frame[data-phase="opening"] .print,.frame[data-phase="quote"] .print{background:transparent}
+.frame[data-phase="opening"] .print::after,.frame[data-phase="quote"] .print::after{opacity:0}
+.frame[data-phase="opening"] .objects,.frame[data-phase="quote"] .objects{filter:grayscale(1)}
+.atmosphere-light{opacity:.8;filter:grayscale(1) blur(1px)}
+.frame[data-phase="opening"] .daylight,.frame[data-phase="quote"] .daylight,.frame[data-phase="opening"]:has(.opening-title:hover) .daylight,.frame[data-phase="opening"]:has(.opening-title:focus-visible) .daylight{opacity:.8;filter:grayscale(1) blur(1px)}
+.opening-title{color:#e8e8e8}
+.opening-title:hover,.opening-title:focus-visible{color:#fff;text-shadow:none}

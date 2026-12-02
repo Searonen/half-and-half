@@ -5,7 +5,7 @@ const stories = {
       "lines": [
         "I do not feel sentimental about it.",
         "It was my old piano,",
-        "which I only played back when I was in fourth or fifth grade.",
+        "which I only played in fourth or fifth grade.",
         "It’s not like anyone else played it.",
         "I think Grandma gave it to me",
         "only because she wanted it out of the house.",
@@ -22,7 +22,7 @@ const stories = {
         "always thought it was very fancy",
         "and told us she’d like to have it.",
         "I know it’s in her house,",
-        "but I don’t seem to remember where it is."
+        "but I can’t quite remember where it is."
       ],
       "ending": "Dad said we never played the piano."
     }
@@ -32,8 +32,8 @@ const stories = {
       "lines": [
         "They used to give out these plastic Snoopy toys at McDonald’s.",
         "We bought one each time you ate there.",
-        "I always asked the staff, even when we didn’t buy a meal.",
-        "It was when your dad and I were already together,",
+        "I always asked the staff for one, even when we didn’t buy a meal.",
+        "Your dad and I were already together then,",
         "but I’m not sure if any of you had been born yet.",
         "Of the two of us, I was the one collecting them, really.",
         "I had this vision of putting them all on the shelves",
@@ -44,7 +44,7 @@ const stories = {
     },
     "father": {
       "lines": [
-        "We used to collect these dolls at McDonald’s.",
+        "We used to collect these dolls from McDonald’s.",
         "They used to sit on the shelves,",
         "and later on they were in this huge pink box.",
         "You stopped playing with them at some point,",
@@ -60,9 +60,9 @@ const stories = {
         "It was our first furniture,",
         "but not our first place.",
         "We had our first apartment while we were at university.",
-        "I was studying there first.",
+        "I was already studying there.",
         "Your father joined me.",
-        "He was studying for himself, though.",
+        "He went there to study for his own reasons, though.",
         "I don’t think he chose the same place just to be with me.",
         "He was there because he wanted to be.",
         "I still like our furniture.",
@@ -97,7 +97,7 @@ const stories = {
         "The last time I was in London, I was fourteen.",
         "I was with your grandmother,",
         "and there was an explosion at Chernobyl.",
-        "I felt the hysteria.",
+        "I could feel the panic.",
         "I didn’t understand much English at the time,",
         "but I knew enough to know what was going on."
       ],
@@ -106,12 +106,12 @@ const stories = {
     "father": {
       "lines": [
         "I wanted to go there because",
-        "I liked that it was cold,",
+        "I liked the cold,",
         "and I knew I’d love the museums.",
         "London Bridge, Big Ben, the Tower of London.",
         "I got this clock at the flea market on Petticoat Lane.",
         "It was given as a gift to a British officer serving in India during World War II.",
-        "It has a special engraving made for him",
+        "It has an engraving made just for him",
         "and a very special mechanism.",
         "It makes this Big Ben sound about once an hour.",
         "I packed it with blankets and sweaters, and it made it home just fine.",
@@ -130,11 +130,11 @@ const stories = {
         "The huge piece at the front was laid out on the floor.",
         "I remembered it from my childhood.",
         "They said they’d decided to put it back after all those years.",
-        "The artist was there, and I was very excited because he was a very well-known artist.",
+        "The artist was there, and I was so excited because he was very well known.",
         "You went up to him to say you were an artist too and to ask for an autograph.",
         "He offered to sketch you instead.",
         "Your siblings asked to be next.",
-        "I didn’t know where to hide.",
+        "I wanted the ground to swallow me up.",
         "Even after all that, he agreed.",
         "I wasn’t excited about you getting to experience it.",
         "I was excited for myself.",
@@ -162,7 +162,7 @@ const stories = {
         "I don’t remember where the box is.",
         "It was thirty years ago.",
         "Dad proposed to me during dinner at my parents’ place.",
-        "Grandma had already agreed with me that we’d get married soon, and she was excited.",
+        "Grandma and I had already talked about Dad and me getting married soon, and she was excited.",
         "I don’t remember much about myself.",
         "I don’t even remember who lived in the house at the time.",
         "I decided to take the good stuff from our marriage, so I had my ring made into a necklace.",

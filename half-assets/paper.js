@@ -97,15 +97,16 @@ function makePaperTear(frame) {
     edge.className = 'cut-edges';
     const alpha = mask.getContext('2d');
     const rim = edge.getContext('2d');
-    const scale = width / world.w;
+    const scaleX = width / world.w, scaleY = height / world.h;
     alpha.filter = 'blur(.65px)';
     for(const {images,x,y,a,w,h} of bodies) {
       const image = images[0];
       if(!image.complete || !image.naturalWidth) continue;
       alpha.save();
-      alpha.translate(x * scale, y * scale);
+      alpha.scale(scaleX, scaleY);
+      alpha.translate(x, y);
       alpha.rotate(a);
-      alpha.drawImage(image, -w * scale / 2, -h * scale / 2, w * scale, h * scale);
+      alpha.drawImage(image, -w / 2, -h / 2, w, h);
       alpha.restore();
     }
     const silhouette = alpha.getImageData(0,0,width,height).data;
@@ -166,7 +167,7 @@ function makePaperTear(frame) {
       piece.animate([{transform:'none'},{transform}],movement);
     }
     const lines=ending.querySelectorAll('.ending-verse span');
-    const lineDelay=duration+520, lineDuration=790, lineStagger=115;
+    const lineDelay=duration+620, lineDuration=920, lineStagger=135;
     if(duration) {
       lines.forEach((line,index)=>line.animate([
         {opacity:0},{opacity:1}

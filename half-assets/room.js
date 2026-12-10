@@ -2,7 +2,8 @@ const frame=document.querySelector('.frame'),layer=document.querySelector('.obje
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let boundary=.5,intensity=1,held=null,voice='',submitted=false;
 const submitRow=document.querySelector('.submit-row'),submitButton=document.querySelector('.submit-arrangement');
-const speaker=poem.querySelector('.speaker'),verse=poem.querySelector('.verse');
+const verse=poem.querySelector('.verse'),storyOpening=verse.querySelector('.story-opening');
+const speaker=storyOpening.querySelector('.speaker'),storyLead=storyOpening.querySelector('.story-lead');
 function updateReadingOverflow(){
  const needsScroll=!poem.hidden&&poem.scrollHeight>poem.clientHeight+1;
  poem.classList.toggle('can-scroll',needsScroll);
@@ -12,15 +13,6 @@ function updateReadingOverflow(){
 const readingObserver=new ResizeObserver(updateReadingOverflow);
 readingObserver.observe(poem);
 readingObserver.observe(verse);
-const roomQuotation=document.querySelector('.room-quotation');
-function retireQuotation(){
- if(roomQuotation.hidden||roomQuotation.classList.contains('is-leaving'))return;
- roomQuotation.classList.add('is-leaving');
- roomQuotation.setAttribute('aria-hidden','true');
- if(reduced){roomQuotation.hidden=true;return;}
- const fade=roomQuotation.animate([{opacity:1},{opacity:0}],{duration:620,easing:'ease-out',fill:'forwards'});
- fade.onfinish=()=>{roomQuotation.hidden=true;};
-}
 const specs=[
  ['clock','Dad’s mantel clock',62,101,77,2],
  ['piano','Upright piano',260,259,198,8],
@@ -54,16 +46,20 @@ function arrangeEnding(){
 }
 const bodies=specs.map(([id,name,x,w,h,mass])=>{
  const el=document.createElement('button');el.className='item item-'+id;el.setAttribute('aria-label',name+'. Move using the arrow keys.');el.style.width=w/10+'%';el.style.height=h/10+'cqw';
- const images=['shared','father','mother'].map(t=>{const im=new Image();const plate=id==='piano'||id==='snoopy';
- const file={clock:'family-clock',ring:'diamond-ring',painting:'framed-ink-drawing'}[id]||id;
- im.src='half-assets/'+file+(plate?'-'+t:'')+'.png';
- im.className='plate-'+t;im.style.opacity=t==='shared'?1:0;im.alt='';im.draggable=false;el.append(im);return im;});
+ const image=new Image();
+ const file={clock:'family-clock',ring:'diamond-ring',painting:'framed-ink-drawing',piano:'piano-shared',snoopy:'snoopy-shared'}[id]||id;
+ image.src='half-assets/'+file+'.png';
+ image.className='plate-shared';image.alt='';image.draggable=false;el.append(image);
+ const images=[image];
  el.style.setProperty('--silhouette','url("'+images[0].src+'")');
  const detail=new Image();
  detail.src=images[0].src;
  detail.className='sharp-detail';
  detail.alt='';detail.draggable=false;el.append(detail);
- layer.append(el);return {id,name,el,images,x,originalX:x,w,h,mass,y:world.floor-h/2,a:0,vx:0,vy:0,spin:0,tint:0};
+ layer.append(el);
+ const body={id,name,el,images,x,originalX:x,w,h,mass,y:world.floor-h/2,a:0,vx:0,vy:0,spin:0,tint:0};
+ body.paintPalette=makeObjectPalette(body);
+ return body;
 });
 layer.inert=true;
 const introduction=makeIntroduction(frame,bodies,{reduced,onPlay(){
@@ -77,76 +73,80 @@ function speak(b){
  const key=b.id+'/'+b.side;
  if(key===voice)return;
  voice=key;
- poem.classList.toggle('right',b.side==='mother');
- poem.classList.toggle('left',b.side==='father');
- const {lines}=stories[b.id][b.side];
- speaker.textContent=lines.length ? (b.side==='mother'?'Mom said:':'Dad said:') : '';
+ const mother=b.side==='mother';
+ poem.classList.toggle('right',mother);
+ poem.classList.toggle('left',!mother);
+ const {lead,lines}=stories[b.id][b.side];
+ speaker.textContent=mother?'Mom said':'Dad said';
+ storyLead.textContent=' '+lead;
  const entries=lines.map(text=>{
   const entry=document.createElement('span');
-  entry.className='verse-line';
-  entry.textContent=text+' ';
+  entry.textContent=text;
   return entry;
  });
- speaker.getAnimations().forEach(animation=>animation.cancel());
- verse.replaceChildren(...entries);
- poem.hidden=!lines.length;
+ const storyLines=[storyOpening,...entries];
+ verse.replaceChildren(...storyLines);
+ poem.hidden=false;
  poem.dataset.object=b.id;
- if(lines.length&&!reduced){
-  const reveal=(entry,delay)=>entry.animate([{opacity:0},{opacity:1}],{
-   duration:555,delay,easing:'ease-out',fill:'backwards'
-  });
-  reveal(speaker,0);
-  entries.forEach((entry,index)=>reveal(entry,105+Math.min(index*60,540)));
+ poem.getAnimations().forEach(animation=>animation.cancel());
+ if(!reduced){
+  const offset=mother?-1:1;
+  poem.animate([
+   {opacity:0,transform:'translateX('+offset*26+'px)'},
+   {opacity:1,transform:'translateX(0)'}
+  ],{duration:640,easing:'cubic-bezier(.22,.61,.36,1)'});
+  storyLines.forEach((line,index)=>line.animate([{opacity:0},{opacity:1}],{
+   duration:480,delay:90+Math.min(Math.max(0,index-1)*52,470),easing:'ease-out',fill:'backwards'
+  }));
  }
  poem.scrollTop=0;
  updateReadingOverflow();
 }
-const stampAudio=document.querySelector('.stamp-audio');
-let landingAudio;
 
-function soundStamp(){
- if(stampAudio.readyState>0)stampAudio.currentTime=0;
- // Start directly inside the button click's browser activation.
- void stampAudio.play().catch(()=>{});
-}
-function enableLandingSound(){
+let soundContext;
+const landingSounds={
+ clock:[390,.18],piano:[305,.23],snoopy:[425,.15],
+ bed:[280,.21],ring:[465,.16],painting:[350,.19]
+};
+
+function enableSound(){
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio)return;
  try{
-  landingAudio ||= new Audio();
-  if(landingAudio.state!=='running')void landingAudio.resume().catch(()=>{});
+  soundContext ||= new Audio();
+  if(soundContext.state!=='running')return soundContext.resume().catch(()=>{});
  }catch{
-  // Audio is optional when the browser cannot create a context.
+  // The experience can continue if audio is unavailable.
  }
 }
-document.querySelector('.opening-begin').addEventListener('click',enableLandingSound);
-function soundLanding(){
- if(landingAudio?.state!=='running')return;
- const now=landingAudio.currentTime;
- // A low bell body and uneven overtones, with a faint later reflection.
- for(const [pitch,volume,decay,delay] of [
-  [392,.026,.88,0],
-  [591,.010,.62,0],
-  [963,.006,.37,0],
-  [1485,.003,.18,0],
-  [392,.005,.63,.11],
-  [591,.0025,.40,.16]
- ]){
-  const tone=landingAudio.createOscillator(),level=landingAudio.createGain();
-  const start=now+delay;
-  tone.frequency.value=pitch;
-  level.gain.setValueAtTime(0,start);
-  level.gain.linearRampToValueAtTime(volume,start+.014);
-  level.gain.exponentialRampToValueAtTime(.00003,start+decay);
-  tone.connect(level).connect(landingAudio.destination);
-  tone.start(start);
-  tone.stop(start+decay+.02);
-  tone.onended=()=>{tone.disconnect();level.disconnect();};
+
+function softTap(pitch,duration,volume){
+ if(soundContext?.state!=='running')return;
+ const now=soundContext.currentTime;
+ const partials=[[1,1,duration],[2.12,.15,duration*.46]];
+ for(const [ratio,level,decay] of partials){
+  const tone=soundContext.createOscillator(),gain=soundContext.createGain();
+  tone.frequency.setValueAtTime(pitch*ratio*1.095,now);
+  tone.frequency.exponentialRampToValueAtTime(pitch*ratio,now+.045);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(volume*level,now+.013);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+decay);
+  tone.connect(gain).connect(soundContext.destination);
+  tone.start(now);
+  tone.stop(now+decay);
+  tone.onended=()=>{tone.disconnect();gain.disconnect();};
  }
 }
-document.addEventListener('click',event=>{
- const button=event.target.closest('button[data-sound]:enabled');
- if(button)void soundStamp();
+
+function soundLanding(body){
+ const [pitch,duration]=landingSounds[body.id];
+ softTap(pitch,duration,.09);
+}
+
+document.addEventListener('click',async event=>{
+ if(!event.target.closest('button[data-sound]:enabled'))return;
+ await enableSound();
+ softTap(450,.13,.05);
 },true);
 
 function commit(b,side,velocityX=0,velocityY=0){
@@ -173,9 +173,8 @@ function commit(b,side,velocityX=0,velocityY=0){
  b.el.classList.add('placed');
  b.el.setAttribute('aria-label',b.name+(side==='mother'?'. With Mom.':'. With Dad.')+' Move again with the arrow keys.');
  torn.add(b);
- retireQuotation();
  b.el.classList.add('touched');
- enableLandingSound();
+ void enableSound();
  speak(b);
 }
 function local(e){const r=frame.getBoundingClientRect();return {x:(e.clientX-r.left)*world.w/r.width,y:(e.clientY-r.top)*world.h/r.height};}
@@ -208,11 +207,6 @@ for(const b of bodies){
  
   el.classList.add('touched');
   held=b;b.held=true;b.pointer=e.pointerId;b.startX=p.x;b.startY=p.y;b.ox=p.x-b.x;b.oy=p.y-b.y;
-  // Let the colour develop from the point where the object was held.
-  const c=Math.cos(b.a), s=Math.sin(b.a);
-  const inkX=clamp(.5+(b.ox*c+b.oy*s)/b.w,0,1);
-  const inkY=clamp(.5+(b.oy*c-b.ox*s)/b.h,0,1);
-  el.style.setProperty('--contact',inkX*100+'% '+inkY*100+'%');
   b.samples=[{...p,time:e.timeStamp}];
   b.vx=b.vy=b.spin=0;
   el.setPointerCapture(e.pointerId);
@@ -279,7 +273,8 @@ const drawShadows=makeObjectShadows(frame,bodies);
 for(const b of bodies)b.el.style.setProperty('--hint-delay', (b.id==='snoopy'?1.2:b.id==='ring'?4:30)+'s');
 let previous=0,debt=0;
 function canFinishDivision(){
- return introduction.phase==='play'&&!submitted&&!held&&bodies.every(b=>b.side&&b.tint===1);
+ return introduction.phase==='play'&&!submitted&&!held&&
+  bodies.every(b=>b.side&&b.tint===1&&b.paletteMix===Number(b.side==='mother'));
 }
 
 function animate(now){
@@ -314,11 +309,13 @@ function animate(now){
   const colored=b.el.classList.contains('touched');
   if(colored){
    b.tint=reduced?1:Math.min(1,b.tint+dt/.32);
-   b.el.style.setProperty('--ink-radius',(b.tint*155)+'%');
+   const targetMix=Number(tintSide==='mother');
+   const previousMix=b.paletteMix??targetMix;
+   const mix=targetMix+(previousMix-targetMix)*Math.exp(-dt/.11);
+   b.paletteMix=reduced||Math.abs(mix-targetMix)<.005?targetMix:mix;
+   b.paintPalette(b.tint,b.paletteMix);
   }
   b.el.dataset.side=tintSide;
-  b.images[1].style.opacity=colored&&tintSide==='father'?b.tint:0;
-  b.images[2].style.opacity=colored&&tintSide==='mother'?b.tint:0;
   b.el.style.left=b.x/10+'%';b.el.style.top=b.y/world.h*100+'%';b.el.style.transform='translate(-50%,-50%) rotate('+b.a+'rad)'+(b.openingTransform||'');
  }
  objectLight(now,boundary);
@@ -350,11 +347,11 @@ submitButton.onclick=()=>{
 function returnToOpening(){
  this.disabled=true;
  history.scrollRestoration='manual';
- // Let the strike finish before reloading clears the audio context.
+ // Let the navigation tap finish before reloading clears the audio context.
  setTimeout(()=>{
   window.scrollTo(0,0);
   location.reload();
- },Math.round((stampAudio.duration||.19)*1000)+40);
+ },170);
 }
 document.querySelector('.restart').onclick=returnToOpening;
 document.querySelector('.back-to-opening').onclick=returnToOpening;

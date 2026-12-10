@@ -1,5 +1,6 @@
 // Room coordinates. Bodies are rigid rectangles with a fixed time step.
-const world={w:1000,h:2000/3,floor:605}, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const roomRatio=Number(getComputedStyle(document.documentElement).getPropertyValue('--photo-ratio'))||1.5;
+const world={w:1000,h:1000/roomRatio,floor:907.5/roomRatio}, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function corners(b){
  const c=Math.cos(b.a),s=Math.sin(b.a);
  return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>({x:b.x+i*b.w*c/2-j*b.h*s/2,y:b.y+i*b.w*s/2+j*b.h*c/2}));
@@ -7,7 +8,7 @@ function corners(b){
 function reportLanding(body,onLanding){
  if(!onLanding||!body.awaitingLanding)return;
  body.awaitingLanding=false;
- onLanding();
+ onLanding(body);
 }
 function constrain(b,onLanding){
  const p=corners(b), xs=p.map(v=>v.x),ys=p.map(v=>v.y);

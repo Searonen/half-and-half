@@ -2,8 +2,8 @@
 const stories = {
   "piano": {
     "mother": {
+      "lead": "she doesn’t feel sentimental about it.",
       "lines": [
-        "I do not feel sentimental about it.",
         "It was my old piano,",
         "which I only played in fourth or fifth grade.",
         "It’s not like anyone else played it.",
@@ -14,9 +14,8 @@ const stories = {
       "ending": "Mom said it was only because Grandma wanted it out of the house."
     },
     "father": {
+      "lead": "my grandmother (Mom’s mom) gave it to them because she thought it would go well with their decor.",
       "lines": [
-        "Your grandmother (Mom’s mom)",
-        "gave it to us because she thought it would go well with our decor.",
         "We never played it.",
         "I think your other grandmother (my mom)",
         "always thought it was very fancy",
@@ -29,8 +28,8 @@ const stories = {
   },
   "snoopy": {
     "mother": {
+      "lead": "they used to give out these plastic Snoopy toys at McDonald’s.",
       "lines": [
-        "They used to give out these plastic Snoopy toys at McDonald’s.",
         "We bought one each time you ate there.",
         "I always asked the staff for one, even when we didn’t buy a meal.",
         "Your dad and I were already together then,",
@@ -43,10 +42,10 @@ const stories = {
       "ending": "Mom said she’s not sure if any of us had been born yet."
     },
     "father": {
+      "lead": "they used to collect these dolls from McDonald’s.",
       "lines": [
-        "We used to collect these dolls from McDonald’s.",
         "They used to sit on the shelves,",
-        "and later on they were in this huge pink box.",
+        "and later on, they were in this huge pink box.",
         "You stopped playing with them at some point,",
         "and so we put them aside.",
         "I think you just ended up finding other toys that interested you more."
@@ -56,9 +55,8 @@ const stories = {
   },
   "bed": {
     "mother": {
+      "lead": "it was their first furniture, but not their first place.",
       "lines": [
-        "It was our first furniture,",
-        "but not our first place.",
         "We had our first apartment while we were at university.",
         "I was already studying there.",
         "Your father joined me.",
@@ -71,8 +69,8 @@ const stories = {
       "ending": "Mom said he was there because he wanted to be."
     },
     "father": {
+      "lead": "it was Scandinavian furniture.",
       "lines": [
-        "It was Scandinavian furniture.",
         "No metal, just wood.",
         "High quality.",
         "We chose it together.",
@@ -85,11 +83,9 @@ const stories = {
   },
   "clock": {
     "mother": {
+      "lead": "after two years of working at the Airports Authority, they got two free tickets.",
       "lines": [
-        "After two years of working at the Airports Authority,",
-        "we got two free tickets.",
-        "England was cold.",
-        "Not the best weather.",
+        "England was cold. Not the best weather.",
         "Your dad wanted to buy this clock.",
         "I don’t know why it interested him.",
         "It was Dad’s first time abroad.",
@@ -104,10 +100,8 @@ const stories = {
       "ending": "Mom said she doesn’t know why it interested him."
     },
     "father": {
+      "lead": "he wanted to go there because he liked the cold and knew he’d love the museums.",
       "lines": [
-        "I wanted to go there because",
-        "I liked the cold,",
-        "and I knew I’d love the museums.",
         "London Bridge, Big Ben, the Tower of London.",
         "I got this clock at the flea market on Petticoat Lane.",
         "It was given as a gift to a British officer serving in India during World War II.",
@@ -124,14 +118,14 @@ const stories = {
   },
   "painting": {
     "mother": {
+      "lead": "it was during the holidays.",
       "lines": [
-        "It was during the holidays.",
         "We were visiting the art museum.",
         "The huge piece at the front was laid out on the floor.",
         "I remembered it from my childhood.",
         "They said they’d decided to put it back after all those years.",
         "The artist was there, and I was so excited because he was very well known.",
-        "You went up to him to say you were an artist too and to ask for an autograph.",
+        "You went up to him to say you were an artist, too, and to ask for an autograph.",
         "He offered to sketch you instead.",
         "Your siblings asked to be next.",
         "I wanted the ground to swallow me up.",
@@ -143,8 +137,8 @@ const stories = {
       "ending": "Mom said she got mad when I took it."
     },
     "father": {
+      "lead": "he wasn’t there when I went to the museum.",
       "lines": [
-        "I wasn’t there when you went to the museum.",
         "It was only later that you told me he was very happy to talk with you.",
         "He said you should keep these drawings because they’d be worth a lot of money one day.",
         "I still need to frame it properly for you.",
@@ -158,8 +152,8 @@ const stories = {
   },
   "ring": {
     "mother": {
+      "lead": "she doesn’t remember where the box is.",
       "lines": [
-        "I don’t remember where the box is.",
         "It was thirty years ago.",
         "Dad proposed to me during dinner at my parents’ place.",
         "Grandma and I had already talked about Dad and me getting married soon, and she was excited.",
@@ -172,8 +166,8 @@ const stories = {
       "ending": "Mom said she used to wear it constantly."
     },
     "father": {
+      "lead": "he worked at the airport at the time.",
       "lines": [
-        "I worked at the airport at the time.",
         "I asked one of Mom’s friends to help me buy the ring.",
         "She was flying to Egypt.",
         "It was a very short trip.",
